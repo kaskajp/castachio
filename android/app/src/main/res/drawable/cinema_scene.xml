@@ -1,0 +1,10 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/cinema" />
+    <item android:gravity="fill">
+        <vector android:width="1dp" android:height="1dp"
+            android:viewportWidth="1983" android:viewportHeight="793">
+            <path android:fillColor="#1A000000"
+                android:pathData="M1458,250 L1864,214 V515 L1458,498 Z" />
+        </vector>
+    </item>
+</layer-list>

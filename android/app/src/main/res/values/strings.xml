@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Castachio</string>
+    <string name="brand">castachio_   /   GOOGLE TV</string>
+    <string name="starting">STARTING RECEIVER</string>
+    <string name="offline">NO LOCAL NETWORK</string>
+    <string name="offline_hint">Connect this TV to Wi-Fi or Ethernet. Castachio will start automatically.</string>
+    <string name="ready">READY FOR AIRPLAY</string>
+    <string name="ready_hint">Join this Wi-Fi on your iPhone or iPad.\nTap AirPlay in a video or music app and choose %1$s.</string>
+    <string name="privacy_hint">OK · Privacy and licenses</string>
+    <string name="privacy">Castachio privacy policy</string>
+    <string name="policy">Jonas Raneryd Imaizumi · g\@4z.nu\nhttps://castachio.com/privacy/\n20 December 2026\n\nUse a trusted network. While open, Castachio advertises its name, network address, receiver ID and public pairing information to nearby devices on your network. Clear app storage or uninstall to remove the ID and private key saved on this TV.\n\nThe TV processes sender addresses, pairing details, media, track information and commands in memory. It returns playback status to the sender. No accounts, ads, analytics or saved viewing history.\n\nIf you approve direct playback, media hosts, redirects and playlist services may receive your IP address, requested link and headers. Their retention policies apply. Discovery and HTTP are unencrypted. System logs may contain media addresses.\n\nOnly approve expected requests. Press Back to disconnect and leave the app to stop receiving.</string>
+    <string name="licenses">Open source licenses</string>
+    <string name="license_error">Could not load license text. Please contact g\@4z.nu.</string>
+    <string name="network_hint">Use on a trusted network</string>
+    <string name="pin">AIRPLAY CODE</string>
+    <string name="pin_hint">Enter this code as the AirPlay password on your iPhone or iPad.</string>
+    <string name="connected">CONNECTED</string>
+    <string name="connected_hint">Choose a video or song on your device.</string>
+    <string name="audio">NOW PLAYING</string>
+    <string name="audio_fallback">AirPlay audio</string>
+    <string name="loading">LOADING MEDIA</string>
+    <string name="request">PLAYBACK REQUEST</string>
+    <string name="request_hint">Play media from %1$s? Only accept if you just started AirPlay.</string>
+    <string name="accept">OK · Play on this TV</string>
+    <string name="disconnect_hint">Press Back to disconnect</string>
+    <string name="error">PLAYBACK UNAVAILABLE</string>
+    <string name="unavailable">RECEIVER UNAVAILABLE</string>
+    <string name="retry_hint">Check the local network and press OK to retry.</string>
+    <string name="unsupported">This media could not be played. Try a different file or source.</string>
+</resources>

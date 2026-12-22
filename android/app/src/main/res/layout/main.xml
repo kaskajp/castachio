@@ -1,0 +1,141 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <SurfaceView
+        android:id="@+id/decoder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+    <SurfaceView
+        android:id="@+id/movie"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+    <FrameLayout
+        android:id="@+id/panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <ImageView
+            android:id="@+id/scene"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="matrix"
+            android:src="@drawable/cinema_scene" />
+        <nu.fourz.castachio.CinemaLights
+            android:id="@+id/lights"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top"
+            android:importantForAccessibility="no"
+            android:visibility="invisible" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/shade"
+            android:orientation="vertical"
+            android:paddingHorizontal="48dp"
+            android:paddingVertical="34dp">
+            <TextView
+                style="@style/Label"
+                android:text="@string/brand"
+                android:textColor="#EAF1F7" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:accessibilityLiveRegion="polite">
+                    <TextView
+                        android:id="@+id/status"
+                        style="@style/Label"
+                        android:text="@string/starting" />
+                    <ImageView
+                        android:id="@+id/logo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/wordmark" />
+                    <TextView
+                        android:id="@+id/pairing_code"
+                        style="@style/Label"
+                        android:layout_marginTop="12dp"
+                        android:includeFontPadding="true"
+                        android:maxLines="1"
+                        android:textSize="60sp"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/title"
+                        style="@style/Label"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="12dp"
+                        android:autoSizeTextType="uniform"
+                        android:textSize="42sp"
+                        android:includeFontPadding="true"
+                        android:autoSizeMinTextSize="24sp"
+                        android:autoSizeMaxTextSize="62sp"
+                        android:autoSizeStepGranularity="2sp"
+                        android:maxLines="2"
+                        android:ellipsize="end"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/instructions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:textSize="21sp"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="14sp"
+                        android:autoSizeMaxTextSize="21sp"
+                        android:autoSizeStepGranularity="1sp"
+                        android:maxLines="5"
+                        android:ellipsize="end"
+                        android:lineSpacingExtra="4dp"
+                        android:textColor="#F4F7FF" />
+                    <Button
+                        android:id="@+id/accept"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:paddingHorizontal="22dp"
+                        android:backgroundTint="#C4F58A"
+                        android:textColor="#080F1C"
+                        android:textAllCaps="false"
+                        android:textSize="18sp"
+                        android:text="@string/accept"
+                        android:visibility="gone" />
+                </LinearLayout>
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.15" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/privacy"
+                style="@style/Label"
+                android:background="?android:attr/selectableItemBackground"
+                android:focusable="true"
+                android:paddingVertical="10dp"
+                android:textSize="14sp"
+                android:letterSpacing="0"
+                android:visibility="gone"
+                android:text="@string/privacy_hint" />
+            <TextView
+                android:id="@+id/hint"
+                style="@style/Label"
+                android:textSize="13sp"
+                android:letterSpacing="0"
+                android:text="@string/network_hint"
+                android:textColor="#C5D1E6" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

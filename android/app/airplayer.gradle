@@ -1,0 +1,40 @@
+def generated = layout.buildDirectory.dir('airplayer')
+def libraries = rootProject.layout.buildDirectory.dir('native/lib')
+def source = rootProject.file('distribution/build/sources/airplayer.zip')
+def nativeBuild = tasks.register('buildNativeReceiver', Exec) {
+    workingDir rootDir
+    environment 'ANDROID_HOME', android.sdkDirectory.absolutePath
+    commandLine 'python3', 'build-native.py'
+    inputs.files(rootProject.file('build-native.py'), rootProject.file('distribution/native-sources.sha256'))
+    outputs.dir(libraries)
+    outputs.file(source)
+}
+
+def prepareReceiver = tasks.register('prepareAirPlayer') {
+    dependsOn nativeBuild
+    inputs.file(source)
+    outputs.dir(generated)
+    doLast {
+        project.sync {
+            into generated
+            includeEmptyDirs = false
+            from(zipTree(source)) {
+                include '**/bridge/NativeBridge.kt', '**/bridge/RaopCallbackHandler.kt',
+                    '**/renderer/AudioRenderer.kt', '**/renderer/VideoRenderer.kt'
+                eachFile { path = 'kotlin/' + path.split('/kotlin/').last() }
+            }
+            from(zipTree(source)) {
+                include 'airplayer-*/LICENSE'
+                eachFile { path = 'assets/AirPlayer-GPL-3.0.txt' }
+            }
+        }
+    }
+}
+
+android.sourceSets.main {
+    kotlin.srcDir generated.map { it.dir('kotlin') }
+    jniLibs.srcDir libraries
+    assets.srcDir generated.map { it.dir('assets') }
+    assets.srcDir rootProject.file('distribution/assets')
+}
+tasks.named('preBuild').configure { dependsOn prepareReceiver }

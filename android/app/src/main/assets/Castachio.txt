@@ -1,0 +1,23 @@
+Castachio for Google TV
+Copyright (C) 2026 Jonas Raneryd Imaizumi
+
+You can redistribute and modify Castachio under the GNU General Public
+License version 3 as published by the Free Software Foundation.
+
+Castachio is provided without any warranty, including the implied warranties
+of merchantability or fitness for a particular purpose. See the complete
+GNU GPL version 3 in AirPlayer-GPL-3.0.txt in this menu or LICENSE in the
+source archive. Third-party notices and licenses are listed separately.
+
+Source code
+The source archive for this version is castachio-0.2.0-rc4-source.zip.
+Use the source link provided with your copy of Castachio. The archive
+includes build instructions, application code, dependency sources and
+the receiver changes. For help accessing it, contact g@4z.nu.
+
+22 December 2026
+This release updates the waiting screen artwork and projector lighting.
+
+21 December 2026
+This release adds the Castachio license and source information. See
+THIRD-PARTY-NOTICES.txt for changes to the upstream receiver.
