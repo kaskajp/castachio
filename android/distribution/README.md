@@ -1,6 +1,6 @@
 # Android distribution checks
 
-Castachio for Google TV uses [GPLv3](../LICENSE). Keep the build and matching source kit private until the publisher authorizes distribution.
+Castachio for Google TV uses [GPLv3](../LICENSE). Distribute each signed preview with its matching source kit and SHA-256 checksums.
 
 ## Build and verify
 
@@ -11,6 +11,8 @@ Run from the Android directory with JDK 21, Python 3.10+, curl, Perl, make, tar,
 python3 distribution/verify-package.py app/build/outputs/apk/debug/app-debug.apk app/build/outputs/bundle/release/app-release.aab
 python3 distribution/source-kit.py
 ```
+
+Release builds are unsigned by default. To sign a reviewed build locally, add `-PcastachioSignRelease=true` to the Gradle invocation. This requires a PKCS12 keystore at `~/.config/castachio/upload.p12` with alias `castachio-upload` and the shared store and key password in `~/.config/castachio/upload.password`. Restrict both files to the signing user and back them up outside the checkout. Verify the signer with `apksigner verify --print-certs` before distribution.
 
 Gradle runs `build-native.py` before packaging. The verifier checks packaged notices against local texts, native bytes against the new build and 64-bit ELF load segments against 16 KB. It also checks uncompressed library offsets in standalone APKs. AABs need a separate check of the generated APKs. See [Android’s page size guide](https://developer.android.com/guide/practices/page-sizes) for bundletool, zipalign and a runtime test on a device with a 16 KB page size. Static checks alone cannot prove runtime behavior.
 

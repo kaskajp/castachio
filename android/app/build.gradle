@@ -10,10 +10,13 @@ android {
     compileSdk 36
     ndkVersion '28.2.13676358'
 
-    def keyDir = new File(System.getProperty('user.home'), '.config/castachio')
-    def key = new File(keyDir, 'upload.p12')
-    def password = new File(keyDir, 'upload.password')
-    if (key.isFile() && password.isFile()) {
+    if (providers.gradleProperty('castachioSignRelease').orNull == 'true') {
+        def keyDir = new File(System.getProperty('user.home'), '.config/castachio')
+        def key = new File(keyDir, 'upload.p12')
+        def password = new File(keyDir, 'upload.password')
+        if (!key.isFile() || !password.isFile()) {
+            throw new GradleException('Release signing requires upload.p12 and upload.password in ~/.config/castachio')
+        }
         signingConfigs {
             upload {
                 storeFile key
